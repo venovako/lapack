@@ -7,8 +7,8 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = icx
-CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2x -xHost -fPIC -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -fp-model=strict -fp-speculation=safe -fprotect-parens -no-ftz -qopenmp-simd -traceback
-#  -fma
+CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2x -xHost -fp-model=strict -fprotect-parens -no-ftz
+
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
@@ -18,8 +18,7 @@ CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2x -xHost -f
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = ifx
-FFLAGS = -fpp -O0 -zero -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -xHost -fPIC -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -fp-model=strict -fp-speculation=safe -no-ftz -prec-div -qopenmp-simd -recursive -standard-semantics -threads -traceback
-#  -fma
+FFLAGS = -fpp -O0 -zero -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -xHost -fp-model=strict -no-ftz -prec-div -recursive -standard-semantics
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
