@@ -7,7 +7,7 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = clang
-CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2y -march=native -ffp-contract=off
+CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2y -ffp-contract=off
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
@@ -18,7 +18,7 @@ CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2y -march=na
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = flang
-FFLAGS = -cpp -O0 -finit-local-zero -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fhonor-infinities -fhonor-nans -march=native -fstack-arrays -ffp-contract=off
+FFLAGS = -cpp -O0 -finit-local-zero -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fstack-arrays -ffp-contract=off
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 

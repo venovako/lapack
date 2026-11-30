@@ -7,7 +7,7 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = nvc
-CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -c23 -tp=native -Kieee -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div
+CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -c23 -Kieee -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
@@ -18,7 +18,7 @@ CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -c23 -tp=native -Kie
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = nvfortran
-FFLAGS = -Mpreprocess -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -tp=native -Mlarge_arrays -Mrecursive -Mstack_arrays -Kieee -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div
+FFLAGS = -Mpreprocess -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -Mlarge_arrays -Mrecursive -Mstack_arrays -Kieee -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 

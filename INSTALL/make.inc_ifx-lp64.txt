@@ -7,7 +7,7 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = icx
-CFLAGS = -O0 -std=gnu2x -xHost -fp-model=strict -fprotect-parens -no-ftz
+CFLAGS = -O0 -std=gnu2x -fp-model=strict
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
@@ -18,7 +18,7 @@ CFLAGS = -O0 -std=gnu2x -xHost -fp-model=strict -fprotect-parens -no-ftz
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = ifx
-FFLAGS = -fpp -O0 -zero -xHost -fp-model=strict -no-ftz -prec-div -recursive -standard-semantics
+FFLAGS = -fpp -O0 -zero -fp-model=strict -recursive
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 

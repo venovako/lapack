@@ -1,6 +1,6 @@
-##################################################
-#  LAPACK make include file for GCC 16+ (ILP64)  #
-##################################################
+##############################################
+#  LAPACK make include file for GCC (ILP64)  #
+##############################################
 
 SHELL = /bin/sh
 MARCH = $(shell uname -m)
@@ -9,11 +9,6 @@ MARCH = $(shell uname -m)
 #
 CC = gcc$(GNU)
 CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64
-ifeq ($(MARCH),ppc64le)
-CFLAGS = -mcpu=native -mtraceback=full
-else # !ppc64le
-CFLAGS = -march=native
-endif # ?ppc64le
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
@@ -24,12 +19,7 @@ endif # ?ppc64le
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = gfortran$(GNU)
-FFLAGS = -cpp -O0 -finit-local-zero -finit-derived -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fprotect-parens -frecursive -fstack-arrays -fcx-method=stdc
-ifeq ($(MARCH),ppc64le)
-FFLAGS += -mcpu=native
-else # !ppc64le
-FFLAGS += -march=native
-endif # ?ppc64le
+FFLAGS = -cpp -O0 -finit-local-zero -finit-derived -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -frecursive -fstack-arrays
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
