@@ -13,10 +13,6 @@ CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -std=gnu2y -ffp-cont
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
-#  Note: During a regular execution, LAPACK might create NaN and Inf
-#  and handle these quantities appropriately. As a consequence, one
-#  should not compile LAPACK with flags such as -ffpe-trap=overflow.
-#
 FC = flang
 FFLAGS = -cpp -O0 -finit-local-zero -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fstack-arrays -ffp-contract=off
 FFLAGS_DRV = $(FFLAGS)

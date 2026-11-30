@@ -3,7 +3,6 @@
 #############################################
 
 SHELL = /bin/sh
-MARCH = $(shell uname -m)
 
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
@@ -13,10 +12,6 @@ CFLAGS = -O0
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
-#
-#  Note: During a regular execution, LAPACK might create NaN and Inf
-#  and handle these quantities appropriately. As a consequence, one
-#  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = gfortran$(GNU)
 FFLAGS = -cpp -O0 -finit-local-zero -finit-derived -frecursive -fstack-arrays
