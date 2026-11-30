@@ -1,6 +1,6 @@
-####################################################################
-#  LAPACK make include file for GCC 16+ (ILP64) with debugging     #
-####################################################################
+##################################################
+#  LAPACK make include file for GCC 16+ (ILP64)  #
+##################################################
 
 SHELL = /bin/sh
 MARCH = $(shell uname -m)
@@ -8,15 +8,7 @@ MARCH = $(shell uname -m)
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = gcc$(GNU)
-ifdef NDEBUG
-CFLAGS = -DNDEBUG=$(NDEBUG) -O$(NDEBUG)
-else # !NDEBUG
-CFLAGS = -Og -ggdb3
-endif # ?NDEBUG
-CFLAGS += -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fPIC -ffp-contract=fast -fvect-cost-model=unlimited -fopenmp-simd -pthread
-ifndef NDEBUG
-CFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
-endif # !NDEBUG
+CFLAGS = -O0 -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fPIC -ffp-contract=fast -fvect-cost-model=unlimited -fopenmp-simd -pthread -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 ifeq ($(MARCH),ppc64le)
 CFLAGS = -mcpu=native -mtraceback=full
 else # !ppc64le
@@ -32,16 +24,7 @@ endif # ?ppc64le
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = gfortran$(GNU)
-FFLAGS = -cpp
-ifdef NDEBUG
-FFLAGS += -DNDEBUG=$(NDEBUG) -O$(NDEBUG)
-else # !NDEBUG
-FFLAGS += -Og -ggdb3 -finit-local-zero -finit-derived
-endif # ?NDEBUG
-FFLAGS += -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fPIC -ffp-contract=fast -fvect-cost-model=unlimited -fopenmp-simd -pthread -fprotect-parens -frecursive -fstack-arrays -fcx-method=stdc
-ifndef NDEBUG
-FFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
-endif # !NDEBUG
+FFLAGS = -cpp -O0 -finit-local-zero -finit-derived -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -fPIC -ffp-contract=fast -fvect-cost-model=unlimited -fopenmp-simd -pthread -fprotect-parens -frecursive -fstack-arrays -fcx-method=stdc -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 ifeq ($(MARCH),ppc64le)
 FFLAGS += -mcpu=native -mtraceback=full
 else # !ppc64le
