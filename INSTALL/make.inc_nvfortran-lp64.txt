@@ -1,18 +1,13 @@
-####################################################################
-#  LAPACK make include file for nvfortran (LP64) with debugging    #
-####################################################################
+###################################################
+#  LAPACK make include file for nvfortran (LP64)  #
+###################################################
 
 SHELL = /bin/sh
 
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = nvc
-ifdef NDEBUG
-CFLAGS = -DNDEBUG=$(NDEBUG) -O$(NDEBUG)
-else # !NDEBUG
-CFLAGS = -O0 -g
-endif # ?NDEBUG
-CFLAGS += -c23 -fpic -Kieee -Meh_frame -Mfma -Mframe -Minfo -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=native -traceback
+CFLAGS = -O0 -c23 -fpic -Kieee -Meh_frame -Mfma -Mframe -Minfo -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=native -traceback
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
@@ -23,13 +18,7 @@ CFLAGS += -c23 -fpic -Kieee -Meh_frame -Mfma -Mframe -Minfo -Mint128 -Mm128 -Mno
 #  should not compile LAPACK with flags such as -ffpe-trap=overflow.
 #
 FC = nvfortran
-FFLAGS = -Mpreprocess
-ifdef NDEBUG
-FFLAGS += -DNDEBUG=$(NDEBUG) -O$(NDEBUG)
-else # !NDEBUG
-FFLAGS += -O0 -g
-endif # ?NDEBUG
-FFLAGS += -fpic -Mdclchk -Mframe -Meh_frame -Minfo -Mlarge_arrays -Mrecursive -Mstack_arrays -tp=native -Kieee -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -traceback
+FFLAGS = -Mpreprocess -O0 -fpic -Mdclchk -Mframe -Meh_frame -Minfo -Mlarge_arrays -Mrecursive -Mstack_arrays -tp=native -Kieee -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -traceback
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
