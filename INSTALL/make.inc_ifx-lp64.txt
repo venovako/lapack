@@ -7,14 +7,14 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = icx
-CFLAGS = -O0 -std=gnu2x -fp-model=strict -fPIC -xHost
+CFLAGS = -O0 -std=gnu2x -fp-model=strict -fPIC
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = ifx
-FFLAGS = -fpp -O0 -fp-model=strict -fPIC -standard-semantics -zero -xHost
+FFLAGS = -fpp -O0 -fp-model=strict -fPIC -standard-semantics -zero
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
