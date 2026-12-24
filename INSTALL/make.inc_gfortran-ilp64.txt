@@ -7,14 +7,14 @@ SHELL = /bin/sh
 #  CC is the C compiler, normally invoked with options CFLAGS.
 #
 CC = gcc$(GNU)
-CFLAGS = -O -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64
+CFLAGS = -O -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fPIC -march=native
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = gfortran$(GNU)
-FFLAGS = -cpp -O -finit-local-zero -finit-derived -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -fdefault-integer-8 -frecursive -fstack-arrays
+FFLAGS = -cpp -DWeirdNEC -DLAPACK_ILP64 -DUSE_IEEE_INTRINSIC -fdefault-integer-8 -O -finit-local-zero -finit-derived -frecursive -fstack-arrays -fPIC -march=native
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
