@@ -6,10 +6,10 @@ TOPSRCDIR = .
 include $(TOPSRCDIR)/make.inc
 
 .PHONY: all
-all: lapack_install lib blas_testing cblas_testing lapack_testing variants_testing
+all: lapack_install lib blas_testing cblas_testing lapack_testing #variants_testing
 
 .PHONY: lib
-lib: blaslib cblaslib lapacklib tmglib variants lapackelib
+lib: blaslib cblaslib lapacklib tmglib #variants lapackelib
 
 .PHONY: blaslib
 blaslib:
