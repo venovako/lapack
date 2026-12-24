@@ -1,6 +1,6 @@
-####################################################################
-#  LAPACK make include file for Intel Fortran (ifx, LP64).         #
-####################################################################
+############################################################
+#  LAPACK make include file for Intel Fortran (ifx, LP64)  #
+############################################################
 
 #  Modify the FC and FFLAGS definitions to the desired compiler
 #  and desired compiler options for your machine.  NOOPT refers to

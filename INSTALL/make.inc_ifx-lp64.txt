@@ -14,7 +14,7 @@ CFLAGS = -O0 -std=gnu2x -fp-model=strict -fPIC
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = ifx
-FFLAGS = -fpp -O0 -fp-model=strict -fPIC -standard-semantics -zero
+FFLAGS = -fpp -O0 -fp-model=strict -fPIC -recursive -standard-semantics -zero
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
