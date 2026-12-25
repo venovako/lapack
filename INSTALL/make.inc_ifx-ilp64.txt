@@ -14,7 +14,7 @@ CFLAGS = -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -O0 -std=gnu2x -fp-model
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = ifx
-FFLAGS = -fpp -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -O0 -fp-model=strict -fPIC -recursive -standard-semantics -zero
+FFLAGS = -fpp -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -i8 -O0 -fp-model=strict -fPIC -recursive -standard-semantics
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
