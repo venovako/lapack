@@ -14,7 +14,7 @@ CFLAGS = -O0 -std=gnu2y -ffp-contract=off
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = flang
-FFLAGS = -cpp -O0 -finit-local-zero -fstack-arrays -ffp-contract=off
+FFLAGS = -cpp -O0 -fstack-arrays -ffp-contract=off
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
