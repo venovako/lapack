@@ -6,10 +6,10 @@ TOPSRCDIR = .
 include $(TOPSRCDIR)/make.inc
 
 .PHONY: all
-all: lapack_install lib blas_testing cblas_testing lapack_testing variants_testing
+all: lapack_install lib blas_testing cblas_testing lapack_testing variants_testing cblas_example lapacke_example
 
 .PHONY: lib
-lib: blaslib cblaslib lapacklib tmglib variants lapackelib
+lib: blaslib lapacklib tmglib variants cblaslib lapackelib
 
 .PHONY: blaslib
 blaslib:
@@ -147,7 +147,7 @@ man:
 
 .PHONY: strip
 strip:
-	find . -name '*.a' -type f -exec strip --strip-unneeded --verbose {} \;
+	find . -name '*.a' -type f -exec strip --strip-unneeded {} \;
 
 .PHONY: clean cleanobj cleanlib cleanexe cleantest
 clean:
