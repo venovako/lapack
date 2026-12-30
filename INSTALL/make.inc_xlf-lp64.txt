@@ -13,7 +13,7 @@ CFLAGS = -O0 -std=gnu18 -ffp-contract=off -fPIC
 #  and desired compiler options for your machine.  NOOPT refers to
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
-FC = xlf2008_r
+FC = xlf_r
 FFLAGS = -WF,-qfpp -qpreprocess -qnooptimize -qsclk=micro -qfloat=nomaf -qpic
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
