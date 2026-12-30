@@ -14,7 +14,7 @@ CFLAGS = -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -O0 -std=gnu18 -ffp-cont
 #  the compiler options desired when NO OPTIMIZATION is selected.
 #
 FC = xlf_r
-FFLAGS = -WF,-qfpp -qpreprocess -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -qintsize=8 -qnooptimize -qsclk=micro -qfloat=nomaf -qpic
+FFLAGS = -WF,-qfpp -qpreprocess -DUSE_IEEE_INTRINSIC -DWeirdNEC -DLAPACK_ILP64 -qintsize=8 -qnooptimize -qsclk=micro -qfloat=nomaf -qzerosize -qpic
 FFLAGS_DRV = $(FFLAGS)
 FFLAGS_NOOPT = $(FFLAGS)
 
