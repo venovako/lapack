@@ -1,6 +1,6 @@
-#####################################################
-#  LAPACK make include file for AOCC Flang (ILP64)  #
-#####################################################
+##############################################################
+#  LAPACK make include file for IBM Open XL Fortran (ILP64)  #
+##############################################################
 
 SHELL = /bin/sh
 
@@ -20,7 +20,7 @@ FFLAGS_NOOPT = $(FFLAGS)
 
 #  Define LDFLAGS to the desired linker options for your machine.
 #
-LDFLAGS = -rdynamic
+LDFLAGS =
 
 #  The archiver and the flag(s) to use when building an archive
 #  (library).  If your system has no ranlib, set RANLIB = echo.
